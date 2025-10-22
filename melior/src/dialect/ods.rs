@@ -197,6 +197,41 @@ melior_macro::dialect! {
     files: ["mlir/Dialect/X86Vector/X86Vector.td"],
 }
 
+#[cfg(feature = "circt-comb-dialect")]
+melior_macro::dialect! {
+    name: "comb",
+    table_gen: r#"include "circt/Dialect/Comb/Comb.td""#
+}
+
+#[cfg(feature = "circt-hw-dialect")]
+melior_macro::dialect! {
+    name: "hw",
+    table_gen: r#"include "circt/Dialect/HW/HW.td""#
+}
+
+#[cfg(feature = "circt-sv-dialect")]
+melior_macro::dialect! {
+    name: "sv",
+    table_gen: r#"include "circt/Dialect/SV/SV.td""#
+}
+
+#[cfg(feature = "circt-ltl-dialect")]
+melior_macro::dialect! {
+    name: "ltl",
+    table_gen: r#"include "circt/Dialect/LTL/LTL.td""#
+}
+
+/* 
+Gets an error about mismatched return value for operation_like::operands()
+
+#[cfg(feature = "circt")]
+melior_macro::dialect! {
+    name: "seq",
+    table_gen: r#"include "circt/Dialect/Seq/Seq.td""#
+}
+*/
+
+
 #[cfg(test)]
 mod tests {
     use super::*;

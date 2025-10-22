@@ -11,6 +11,12 @@ categories = ["api-bindings"]
 
 [features]
 ods-dialects = []
+# Features named *-dialect result in #defines being defined in wrapper.h of
+# the form CARGO_FEATURE_FAMILY_DIALECTNAME_DIALECT
+circt-sv-dialect = ["ods-dialects", "mlir-sys/circt-sv-dialect", "circt-comb-dialect", "circt-hw-dialect", "circt-ltl-dialect"]
+circt-hw-dialect = ["ods-dialects", "mlir-sys/circt-hw-dialect", "circt-comb-dialect"]
+circt-ltl-dialect = ["ods-dialects", "mlir-sys/circt-ltl-dialect", "circt-hw-dialect", "circt-comb-dialect"]
+circt-comb-dialect = ["ods-dialects", "mlir-sys/circt-comb-dialect"]
 # Enable the BlockExt trait (requires ods feature)
 helpers = ["ods-dialects"]
 

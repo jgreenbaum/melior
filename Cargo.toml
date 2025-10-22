@@ -4,3 +4,6 @@ resolver = "2"
 
 [profile.release]
 lto = true
+
+[patch.crates-io]
+mlir-sys = { git = "https://github.com/jgreenbaum/mlir-sys", branch = "circt-dialect-features-llvm20" }

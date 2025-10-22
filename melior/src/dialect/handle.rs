@@ -76,8 +76,28 @@ impl DialectHandle {
         unsafe { Self::from_raw(mlirGetDialectHandle__tensor__()) }
     }
 
+    #[cfg(feature = "circt-comb-dialect")]
+    pub fn comb() -> Self {
+        unsafe { Self::from_raw(mlir_sys::mlirGetDialectHandle__comb__())}
+    }
+
+    #[cfg(feature = "circt-hw-dialect")]
+    pub fn hw() -> Self {
+        unsafe { Self::from_raw(mlir_sys::mlirGetDialectHandle__hw__())}
+    }
+
+    #[cfg(feature = "circt-sv-dialect")]
+    pub fn sv() -> Self {
+        unsafe { Self::from_raw(mlir_sys::mlirGetDialectHandle__sv__())}
+    }
+
+    #[cfg(feature = "circt-ltl-dialect")]
+    pub fn ltl() -> Self {
+        unsafe { Self::from_raw(mlir_sys::mlirGetDialectHandle__ltl__())}
+    }
+
     /// Returns a namespace.
-    pub fn namespace(&self) -> StringRef {
+    pub fn namespace(&self) -> StringRef<'_> {
         unsafe { StringRef::from_raw(mlirDialectHandleGetNamespace(self.raw)) }
     }
 

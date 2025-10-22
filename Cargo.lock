@@ -212,9 +212,19 @@ version = "0.25.0"
 dependencies = [
  "indoc",
  "insta",
- "melior-macro",
+ "melior-macro 0.18.0",
  "mlir-sys",
  "pretty_assertions",
+]
+
+[[package]]
+name = "melior"
+version = "0.25.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "849459b46a3754be7d0d21b85a866a2a057c0e0a3b8096d8615d21e61e0479ab"
+dependencies = [
+ "melior-macro 0.18.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "mlir-sys",
 ]
 
 [[package]]
@@ -223,9 +233,25 @@ version = "0.18.0"
 dependencies = [
  "comrak",
  "convert_case",
- "melior",
+ "melior 0.25.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "mlir-sys",
  "pretty_assertions",
+ "proc-macro2",
+ "quote",
+ "regex",
+ "syn",
+ "tblgen",
+ "unindent",
+]
+
+[[package]]
+name = "melior-macro"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d62bfbdc193acc4ee577b027ef9be3a4f8c383bc4388e76f618d021f49ef4330"
+dependencies = [
+ "comrak",
+ "convert_case",
  "proc-macro2",
  "quote",
  "regex",
@@ -249,8 +275,6 @@ checksum = "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a"
 [[package]]
 name = "mlir-sys"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e9348dd263d2680d657635d9dd084cdcd785d7486a41332ffa4c926d5882b54"
 dependencies = [
  "bindgen",
 ]

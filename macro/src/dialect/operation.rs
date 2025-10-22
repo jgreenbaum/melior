@@ -72,11 +72,10 @@ impl<'a> Operation<'a> {
             summary: definition.str_value("summary")?,
             description: sanitize_documentation(definition.str_value("description")?)?,
             can_infer_type: traits.iter().any(|r#trait| {
-                (r#trait.name() == Some("::mlir::OpTrait::FirstAttrDerivedResultType")
-                    || r#trait.name() == Some("::mlir::OpTrait::SameOperandsAndResultType"))
-                    && unfixed_result_count == 0
-                    || r#trait.name() == Some("::mlir::InferTypeOpInterface::Trait")
-                        && regions.is_empty()
+                (r#trait.name() == Some("::mlir::OpTrait::SameOperandsAndResultType")
+                    && unfixed_result_count == 0)
+                || (r#trait.name() == Some("::mlir::InferTypeOpInterface::Trait")
+                        && regions.is_empty())
             }),
             results,
             operands: Self::collect_operands(
